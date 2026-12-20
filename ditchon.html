@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>William E. Ditchon III | IT112 Profile</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Rajdhani:wght@500;600;700&display=swap">
+<style>
+:root {
+  --bg: #070a0f;
+  --hull: #111722;
+  --panel: rgba(17, 23, 34, 0.9);
+  --ink: #e8eef5;
+  --muted: #8fa1b5;
+  --energon: #00e5ff;
+  --matrix: #ffb703;
+  --crimson: #e63946;
+  --steel: rgba(143, 161, 181, 0.28);
+  --cut: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font: 17px/1.6 "Rajdhani", system-ui, sans-serif;
+  background-color: var(--bg);
+  background-image:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 183, 3, 0.03) 0px,
+      rgba(255, 183, 3, 0.03) 2px,
+      transparent 2px,
+      transparent 16px
+    ),
+    radial-gradient(circle at 12% 10%, rgba(0, 229, 255, 0.16) 0%, transparent 40%),
+    radial-gradient(circle at 90% 16%, rgba(230, 57, 70, 0.14) 0%, transparent 42%),
+    radial-gradient(circle at 72% 92%, rgba(255, 183, 3, 0.12) 0%, transparent 45%);
+  background-attachment: fixed;
+}
+
+.wrap {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 36px 20px 76px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.back {
+  color: var(--matrix);
+  text-decoration: none;
+  font-family: "Chakra Petch", sans-serif;
+  font-size: 0.9rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 1px solid rgba(255, 183, 3, 0.55);
+  background: linear-gradient(135deg, rgba(255, 183, 3, 0.16), rgba(0, 229, 255, 0.06));
+  padding: 9px 16px;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  transition: 0.2s ease;
+}
+
+.back:hover {
+  background: rgba(255, 183, 3, 0.28);
+  box-shadow: 0 0 18px rgba(255, 183, 3, 0.25);
+}
+
+.card {
+  position: relative;
+  background: var(--panel);
+  border: 1px solid var(--steel);
+  clip-path: var(--cut);
+  padding: 32px;
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 229, 255, 0.08),
+    0 24px 60px rgba(0, 0, 0, 0.6);
+  margin-bottom: 26px;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 5px;
+  background: repeating-linear-gradient(
+    -55deg,
+    var(--matrix) 0px,
+    var(--matrix) 12px,
+    #141923 12px,
+    #141923 22px
+  );
+  box-shadow: 0 0 14px rgba(255, 183, 3, 0.35);
+}
+
+.card::after {
+  content: "";
+  position: absolute;
+  right: 18px;
+  bottom: 14px;
+  width: 44px;
+  height: 6px;
+  background: linear-gradient(90deg, var(--energon), var(--crimson));
+  opacity: 0.7;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 164px 1fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.avatar {
+  width: 164px;
+  height: 164px;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+  border: 2px solid var(--matrix);
+  clip-path: polygon(22px 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%, 0 22px);
+  box-shadow: 0 0 26px rgba(255, 183, 3, 0.22);
+}
+
+.badge {
+  display: inline-block;
+  font-family: "Chakra Petch", sans-serif;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--energon);
+  background: rgba(0, 229, 255, 0.12);
+  border-left: 3px solid var(--matrix);
+  padding: 4px 12px;
+}
+
+h1, h2 {
+  font-family: "Chakra Petch", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #fff;
+  margin: 10px 0 6px;
+}
+
+h1 {
+  font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+  background: linear-gradient(95deg, #ffffff 0%, var(--matrix) 58%, var(--energon) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 14px rgba(255, 183, 3, 0.18));
+}
+
+h2 {
+  font-size: 1.32rem;
+  margin-top: 0;
+  color: var(--matrix);
+}
+
+.sub {
+  color: var(--muted);
+  margin: 0 0 18px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+}
+
+.info-item {
+  background: rgba(8, 12, 19, 0.85);
+  border: 1px solid rgba(0, 229, 255, 0.22);
+  border-left: 3px solid var(--energon);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+  padding: 12px 15px;
+}
+
+.info-item span {
+  display: block;
+  font-family: "Chakra Petch", sans-serif;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--matrix);
+}
+
+.info-item strong {
+  color: #f8fafc;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.problem-box {
+  margin-top: 22px;
+  background: linear-gradient(120deg, rgba(230, 57, 70, 0.1), rgba(8, 12, 19, 0.92));
+  border: 1px solid rgba(255, 183, 3, 0.35);
+  border-left: 4px solid var(--crimson);
+  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+  padding: 18px 22px;
+}
+
+.problem-box p {
+  margin: 10px 0 0;
+  color: #eef4fa;
+  font-size: 1.05rem;
+}
+
+.output-img {
+  display: block;
+  width: 100%;
+  max-height: 520px;
+  object-fit: contain;
+  background: #04070c;
+  border: 1px solid rgba(0, 229, 255, 0.3);
+  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+}
+
+.code-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.copy-btn {
+  cursor: pointer;
+  font-family: "Chakra Petch", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border: 1px solid var(--energon);
+  background: linear-gradient(135deg, rgba(0, 229, 255, 0.24), rgba(255, 183, 3, 0.16));
+  color: #fff;
+  font-weight: 700;
+  padding: 8px 16px;
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+  transition: 0.2s ease;
+}
+
+.copy-btn:hover {
+  background: rgba(0, 229, 255, 0.36);
+  box-shadow: 0 0 16px rgba(0, 229, 255, 0.3);
+}
+
+pre {
+  margin: 0;
+  padding: 20px;
+  overflow-x: auto;
+  background: #04070c;
+  border: 1px solid rgba(255, 183, 3, 0.28);
+  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+  color: #d8f8ff;
+  font: 14px/1.6 "JetBrains Mono", Consolas, monospace;
+}
+
+@media (max-width: 680px) {
+  .hero { grid-template-columns: 1fr; text-align: center; }
+  .avatar { margin: 0 auto; }
+  .badge { border-left: none; border-bottom: 2px solid var(--matrix); }
+  .problem-box { text-align: left; }
+  .card { padding: 24px 18px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="back" href="index.html">← Return to Command Portal</a>
+    <span class="sub" style="margin:0;">IT112 · Cybertronian Comms Unit</span>
+  </div>
+
+  <section class="card">
+    <div class="hero">
+      <img class="avatar" src="https://i.postimg.cc/7Y0RGBhc/received-1036928388816444.jpg" alt="William E. Ditchon III profile picture">
+      <div>
+        <span class="badge">Unit Profile</span>
+        <h1>William E. Ditchon III</h1>
+        
+        <div class="info-grid">
+          <div class="info-item"><span>School ID</span><strong>2026306713</strong></div>
+          <div class="info-item"><span>Age</span><strong>18</strong></div>
+          <div class="info-item"><span>Birthday</span><strong>June 30, 2008</strong></div>
+          <div class="info-item"><span>Address</span><strong>P-3 Villaflor, Oroquieta City</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="problem-box">
+      <span class="badge">Assigned Directive</span>
+      <p>A telecommunications company records the data usage of 10 customers. Create a program that analyzes the usage and counts how many customers consumed 10 GB or above.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="code-head">
+      <h2 style="margin:0;">C Source Code</h2>
+     
+    </div>
+    <pre><code id="cCode">#include &lt;stdio.h&gt;
+
+int main() {
+    float usage[10];
+    float total = 0.0f, highest, lowest, average;
+    float threshold = 10.0f;
+    int heavy_users = 0, i;
+
+    for (i = 0; i &lt; 10; i++) {
+        printf("Enter data usage (GB) of customer %d: ", i + 1);
+        scanf("%f", &amp;usage[i]);
+    }
+
+    highest = usage[0];
+    lowest = usage[0];
+
+    for (i = 0; i &lt; 10; i++) {
+        total += usage[i];
+
+        if (usage[i] &gt; highest) {
+            highest = usage[i];
+        }
+        if (usage[i] &lt; lowest) {
+            lowest = usage[i];
+        }
+        if (usage[i] &gt;= threshold) {
+            heavy_users++;
+        }
+    }
+
+    average = total / 10.0f;
+
+    printf("\n--- Data Usage Analysis ---\n");
+    for (i = 0; i &lt; 10; i++) {
+        printf("Customer %d: %.2f GB\n", i + 1, usage[i]);
+    }
+
+    printf("\nTotal data usage: %.2f GB\n", total);
+    printf("Average data usage: %.2f GB\n", average);
+    printf("Highest data usage: %.2f GB\n", highest);
+    printf("Lowest data usage: %.2f GB\n", lowest);
+    printf("Customers with usage &gt;= %.1f GB: %d\n", threshold, heavy_users);
+
+    return 0;
+}</code></pre>
+  </section>
+
+  <section class="card">
+    <h2>Program Output</h2>
+    <p class="sub">Customer data usage telemetry (threshold: 10.0 GB)</p>
+    <img class="output-img" src="https://i.postimg.cc/tg7FLhRY/Screenshot-2026-12-20-191655.png" alt="C program output screenshot">
+  </section>
+</div>
+
+<script>
+const copyBtn = document.getElementById("copyBtn");
+const cCode = document.getElementById("cCode");
+copyBtn.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(cCode.innerText);
+    copyBtn.textContent = "Copied!";
+    setTimeout(() => { copyBtn.textContent = "Copy Code"; }, 1800);
+  } catch {
+    copyBtn.textContent = "Copy failed";
+  }
+});
+</script>
+</body>
+</html>
