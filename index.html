@@ -1,12 +1,831 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>USTP Oroquieta | IT111 &amp; IT112 Portal</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Cinzel:wght@700;800&family=Fredoka:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Quicksand:wght@600;700&family=Rajdhani:wght@600;700&family=Space+Grotesk:wght@600;700&display=swap">
+<style>
+:root {
+  --bg: #070c18;
+  --panel: rgba(15, 23, 42, 0.86);
+  --ink: #e2e8f0;
+  --muted: #94a3b8;
+  --line: rgba(148, 163, 184, 0.24);
+  --accent: #38bdf8;
+  --accent-2: #818cf8;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font: 16px/1.6 "Inter", system-ui, sans-serif;
+  background:
+    radial-gradient(circle at 16% 14%, rgba(56, 189, 248, 0.22), transparent 42%),
+    radial-gradient(circle at 86% 18%, rgba(129, 140, 248, 0.22), transparent 44%),
+    var(--bg);
+}
+
+.portal-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 20px;
+  background: rgba(7, 12, 24, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+
+.portal-brand {
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.03em;
+}
+
+.portal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.nav-btn {
+  cursor: pointer;
+  border: 1px solid var(--line);
+  background: rgba(30, 41, 59, 0.75);
+  color: #e2e8f0;
+  font: 600 14px/1 "Inter", sans-serif;
+  padding: 9px 14px;
+  border-radius: 9px;
+  transition: 0.18s ease;
+}
+
+.nav-btn:hover, .nav-btn.active {
+  border-color: var(--accent);
+  background: rgba(56, 189, 248, 0.2);
+  color: #fff;
+}
+
+.view { display: none; }
+.view.active { display: block; }
+
+/* Homepage */
+.home-wrap {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 72px 20px 84px;
+  text-align: center;
+}
+
+.home-badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  padding: 6px 14px;
+  border-radius: 999px;
+}
+
+.home-wrap h1 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(2.1rem, 5vw, 3.2rem);
+  color: #fff;
+  margin: 16px 0 10px;
+}
+
+.home-wrap p {
+  color: var(--muted);
+  max-width: 560px;
+  margin: 0 auto 38px;
+}
+
+.course-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.course-btn {
+  cursor: pointer;
+  text-align: left;
+  padding: 28px;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: #fff;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.course-btn:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+.course-btn .code {
+  display: block;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.course-btn .desc {
+  display: block;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 0.98rem;
+}
+
+/* IT112 Roster */
+.roster-wrap {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 52px 20px 84px;
+}
+
+.roster-wrap h1 {
+  font-family: "Space Grotesk", sans-serif;
+  color: #fff;
+  margin: 0 0 6px;
+}
+
+.roster-wrap .lead {
+  color: var(--muted);
+  margin: 0 0 28px;
+}
+
+.members-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.member-btn {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  text-align: left;
+  padding: 18px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: #fff;
+  transition: 0.2s ease;
+}
+
+.member-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+}
+
+.member-btn img {
+  width: 64px;
+  height: 64px;
+  border-radius: 12px;
+  object-fit: cover;
+  object-position: top;
+  flex-shrink: 0;
+}
+
+.member-btn strong {
+  display: block;
+  font-size: 1.08rem;
+}
+
+.member-btn span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+/* IT111 Scoped Styles (fixed missing selector from original file) */
+#view-it111 .it111-root * { margin: 0; padding: 0; box-sizing: border-box; }
+#view-it111 .it111-root { font-family: Arial, sans-serif; background-color: #e6f5ff; color: #263746; line-height: 1.7; }
+#view-it111 header { background-color: #168ac5; color: white; text-align: center; padding: 35px 15px; }
+#view-it111 header h1 { font-size: 27px; margin-bottom: 10px; }
+#view-it111 header p { font-size: 16px; }
+#view-it111 .group-info { margin: 20px auto 0; padding: 15px 25px; background-color: rgba(255,255,255,0.15); border-radius: 10px; display: inline-block; min-width: 250px; }
+#view-it111 .group-info h3, #view-it111 footer h3 { color: white; margin-bottom: 8px; }
+#view-it111 .group-info p { margin: 3px 0; }
+#view-it111 .subnav { background-color: #0875ad; text-align: center; padding: 12px; position: sticky; top: 57px; z-index: 10; }
+#view-it111 .subnav a { color: white; text-decoration: none; margin: 8px; font-weight: bold; display: inline-block; }
+#view-it111 .subnav a:hover { color: #d5f2ff; }
+#view-it111 .container { width: 90%; max-width: 1000px; margin: 25px auto; }
+#view-it111 .activity { background-color: white; padding: 25px; margin-bottom: 25px; border-radius: 12px; border: 2px solid #9bd8f5; box-shadow: 0 3px 8px rgba(0,0,0,0.08); }
+#view-it111 .activity h2 { color: #0875ad; margin-bottom: 15px; border-bottom: 2px solid #b8e5fa; padding-bottom: 8px; }
+#view-it111 .content-box { background-color: #eff9ff; border: 1px solid #b5def2; border-radius: 8px; padding: 15px; margin: 12px 0; }
+#view-it111 h3 { color: #0875ad; margin-bottom: 8px; }
+#view-it111 ul { margin-left: 25px; }
+#view-it111 table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+#view-it111 th, #view-it111 td { border: 1px solid #9bcce3; padding: 10px; text-align: left; }
+#view-it111 th { background-color: #bce7fa; color: #174e6a; }
+#view-it111 .empathy-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 15px; }
+#view-it111 .empathy-box { background-color: #e6f5ff; border: 1px solid #9bcce3; border-radius: 8px; padding: 15px; }
+#view-it111 .empathy-box h3 { text-align: center; }
+#view-it111 footer { background-color: #0875ad; color: white; text-align: center; padding: 24px 16px; margin-top: 30px; }
+
+/* Profile Theme Shared Layout */
+.profile-wrap { max-width: 980px; margin: 0 auto; padding: 36px 20px 76px; }
+.profile-card { position: relative; overflow: hidden; padding: 32px; margin-bottom: 26px; }
+.profile-hero { display: grid; grid-template-columns: 168px 1fr; gap: 28px; align-items: center; }
+.profile-avatar { width: 168px; height: 168px; object-fit: cover; object-position: top; display: block; }
+.profile-info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+.profile-output { display: block; width: 100%; max-height: 520px; object-fit: contain; }
+.profile-code-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+
+/* Bari: Cosmic Glassmorphism */
+.theme-bari {
+  background: radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.2) 0%, transparent 42%), radial-gradient(circle at 85% 20%, rgba(129, 140, 248, 0.22) 0%, transparent 45%), #050814;
+  color: #e2e8f0; font-family: "Inter", sans-serif;
+}
+.theme-bari .profile-card { background: rgba(15, 23, 42, 0.78); border: 1px solid rgba(148, 163, 184, 0.22); border-radius: 20px; }
+.theme-bari .profile-avatar { border-radius: 18px; border: 2px solid rgba(56, 189, 248, 0.6); }
+.theme-bari h1, .theme-bari h2 { font-family: "Space Grotesk", sans-serif; color: #fff; }
+.theme-bari .badge { display: inline-block; font-size: 12px; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.14); padding: 4px 12px; border-radius: 999px; }
+.theme-bari .info-item { background: rgba(30, 41, 59, 0.65); border: 1px solid rgba(148, 163, 184, 0.2); border-radius: 12px; padding: 12px 14px; }
+.theme-bari .info-item span { display: block; font-size: 12px; color: #94a3b8; text-transform: uppercase; }
+.theme-bari .problem-box { margin-top: 22px; background: rgba(30, 41, 59, 0.65); border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 16px; padding: 18px 22px; }
+.theme-bari .copy-btn { cursor: pointer; border: 1px solid rgba(129, 140, 248, 0.5); background: rgba(129, 140, 248, 0.2); color: #e0e7ff; padding: 7px 14px; border-radius: 8px; font-weight: 600; }
+.theme-bari pre { margin: 0; padding: 20px; overflow-x: auto; border-radius: 14px; background: #020617; color: #e2e8f0; font: 14px/1.6 "JetBrains Mono", monospace; }
+.theme-bari .profile-output { background: #020617; border-radius: 14px; }
+
+/* Agad: Girly Pastel */
+.theme-agad {
+  background: radial-gradient(circle at 12% 14%, rgba(255, 158, 196, 0.42) 0%, transparent 42%), radial-gradient(circle at 88% 18%, rgba(199, 146, 234, 0.35) 0%, transparent 45%), #fff5f9;
+  color: #4a2545; font-family: "Quicksand", sans-serif;
+}
+.theme-agad .profile-card { background: rgba(255, 255, 255, 0.88); border: 1.5px solid rgba(255, 111, 165, 0.26); border-radius: 28px; }
+.theme-agad .profile-avatar { border-radius: 50%; border: 4px solid #fff; outline: 3px solid #ff9ec4; }
+.theme-agad h1, .theme-agad h2 { font-family: "Fredoka", sans-serif; color: #5d244c; }
+.theme-agad .badge { display: inline-block; font-size: 12px; font-weight: 700; color: #b8326a; background: rgba(255, 158, 196, 0.28); padding: 5px 14px; border-radius: 999px; }
+.theme-agad .info-item { background: #fff0f7; border: 1px solid rgba(255, 111, 165, 0.25); border-radius: 18px; padding: 12px 15px; }
+.theme-agad .info-item span { display: block; font-size: 12px; color: #8a5a7e; font-weight: 700; text-transform: uppercase; }
+.theme-agad .problem-box { margin-top: 22px; background: #fff0f7; border: 1.5px solid rgba(255, 111, 165, 0.32); border-radius: 22px; padding: 18px 22px; }
+.theme-agad .copy-btn { cursor: pointer; border: none; background: linear-gradient(135deg, #ff85b3, #c792ea); color: #fff; padding: 8px 16px; border-radius: 999px; font-weight: 700; }
+.theme-agad pre { margin: 0; padding: 20px; overflow-x: auto; border-radius: 18px; background: #2b1629; color: #ffe8f2; font: 14px/1.6 "JetBrains Mono", monospace; }
+.theme-agad .profile-output { background: #fff9fc; border-radius: 18px; }
+
+/* Ditchon: Transformers */
+.theme-ditchon {
+  background: repeating-linear-gradient(-45deg, rgba(255, 183, 3, 0.03) 0 2px, transparent 2px 16px), radial-gradient(circle at 12% 10%, rgba(0, 229, 255, 0.16) 0%, transparent 40%), #070a0f;
+  color: #e8eef5; font-family: "Rajdhani", sans-serif; font-size: 17px;
+}
+.theme-ditchon .profile-card { background: rgba(17, 23, 34, 0.92); border: 1px solid rgba(143, 161, 181, 0.3); border-top: 5px solid #ffb703; clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px); }
+.theme-ditchon .profile-avatar { border: 2px solid #ffb703; clip-path: polygon(22px 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%, 0 22px); }
+.theme-ditchon h1, .theme-ditchon h2 { font-family: "Chakra Petch", sans-serif; text-transform: uppercase; color: #ffb703; }
+.theme-ditchon .badge { display: inline-block; font-family: "Chakra Petch", sans-serif; font-size: 12px; color: #00e5ff; background: rgba(0, 229, 255, 0.12); border-left: 3px solid #ffb703; padding: 4px 12px; }
+.theme-ditchon .info-item { background: #080c13; border: 1px solid rgba(0, 229, 255, 0.25); border-left: 3px solid #00e5ff; padding: 12px 15px; }
+.theme-ditchon .info-item span { display: block; font-size: 12px; color: #ffb703; font-family: "Chakra Petch", sans-serif; }
+.theme-ditchon .problem-box { margin-top: 22px; background: #080c13; border-left: 4px solid #e63946; padding: 18px 22px; }
+.theme-ditchon .copy-btn { cursor: pointer; border: 1px solid #00e5ff; background: rgba(0, 229, 255, 0.2); color: #fff; padding: 8px 16px; font-family: "Chakra Petch", sans-serif; font-weight: 700; }
+.theme-ditchon pre { margin: 0; padding: 20px; overflow-x: auto; background: #04070c; border: 1px solid rgba(255, 183, 3, 0.3); color: #d8f8ff; font: 14px/1.6 "JetBrains Mono", monospace; }
+.theme-ditchon .profile-output { background: #04070c; }
+
+/* Colot: Avengers */
+.theme-colot {
+  background: radial-gradient(circle at 14% 12%, rgba(56, 189, 248, 0.2) 0%, transparent 42%), radial-gradient(circle at 86% 16%, rgba(220, 38, 38, 0.18) 0%, transparent 44%), #070b12;
+  color: #eef3f9; font-family: "Rajdhani", sans-serif; font-size: 17px;
+}
+.theme-colot .profile-card { background: rgba(13, 20, 33, 0.92); border: 1px solid rgba(148, 163, 184, 0.25); border-top: 4px solid #dc2626; border-radius: 14px; }
+.theme-colot .profile-avatar { border-radius: 14px; border: 2.5px solid #f5b82e; }
+.theme-colot h1, .theme-colot h2 { font-family: "Cinzel", serif; text-transform: uppercase; color: #f5b82e; }
+.theme-colot .badge { display: inline-block; font-family: "Cinzel", serif; font-size: 12px; color: #f5b82e; background: rgba(220, 38, 38, 0.22); border: 1px solid rgba(245, 184, 46, 0.45); padding: 4px 12px; border-radius: 4px; }
+.theme-colot .info-item { background: #0f192a; border: 1px solid rgba(56, 189, 248, 0.24); border-left: 3px solid #f5b82e; border-radius: 8px; padding: 12px 15px; }
+.theme-colot .info-item span { display: block; font-size: 12px; color: #38bdf8; font-family: "Cinzel", serif; }
+.theme-colot .problem-box { margin-top: 22px; background: #0f192a; border-left: 4px solid #38bdf8; border-radius: 10px; padding: 18px 22px; }
+.theme-colot .copy-btn { cursor: pointer; border: 1px solid #f5b82e; background: rgba(220, 38, 38, 0.35); color: #fff; padding: 8px 16px; border-radius: 6px; font-family: "Cinzel", serif; font-weight: 700; }
+.theme-colot pre { margin: 0; padding: 20px; overflow-x: auto; border-radius: 10px; background: #04070d; border: 1px solid rgba(245, 184, 46, 0.3); color: #e2f1ff; font: 14px/1.6 "JetBrains Mono", monospace; }
+.theme-colot .profile-output { background: #04070d; border-radius: 10px; }
+
+.sub { color: inherit; opacity: 0.78; margin: 0 0 18px; }
+
+@media (max-width: 680px) {
+  .course-buttons { grid-template-columns: 1fr; }
+  .profile-hero { grid-template-columns: 1fr; text-align: center; }
+  .profile-avatar { margin: 0 auto; }
+  #view-it111 .empathy-grid { grid-template-columns: 1fr; }
+}
+</style>
 </head>
 <body>
-    <h1> Welcome BSIT</h1>
 
+<nav class="portal-nav">
+  <div class="portal-brand">GROUP 3 · USTP Oroquieta</div>
+  <div class="portal-actions">
+    <button class="nav-btn active" data-view="home" type="button">Home</button>
+    <button class="nav-btn" data-view="it111" type="button">IT111</button>
+    <button class="nav-btn" data-view="it112" type="button">IT112</button>
+  </div>
+</nav>
+
+<main id="view-home" class="view active">
+  <section class="home-wrap">
+    <span class="home-badge">Coursework Portal</span>
+    <h1>Choose a Subject</h1>
+    <p>Select IT111 for the group's waste disposal &amp; mangrove awareness webpage, or IT112 to browse the 4 Members of Group 3 individual profiles.</p>
+    <div class="course-buttons">
+      <button class="course-btn" data-view="it111" type="button">
+        <span class="code">IT111</span>
+        <span class="desc">Improper Waste Disposal in School (SDG 14)</span>
+      </button>
+      <button class="course-btn" data-view="it112" type="button">
+        <span class="code">IT112</span>
+        <span class="desc">Group 3 Members &amp; C Program Outputs</span>
+      </button>
+    </div>
+  </section>
+</main>
+
+
+<section id="view-it112" class="view">
+  <div class="roster-wrap">
+    <h1>IT112 · Group 3 Profiles</h1>
+    <p class="lead">Click a member below to view their individual profile, assigned problem, C source code, and output.</p>
+    <div class="members-grid">
+      <button class="member-btn" data-view="bari" type="button">
+        <img src="https://i.postimg.cc/JhqK3vCS/received-1661240905291739.jpg" alt="Lorylyn P. Bari">
+        <div><strong>Lorylyn P. Bari</strong><span>ID: 2026306030</span></div>
+      </button>
+      <button class="member-btn" data-view="agad" type="button">
+        <img src="https://i.postimg.cc/1tX0GzHG/received-1957790412266174.jpg" alt="Jessa Mae B. Agad">
+        <div><strong>Jessa Mae B. Agad</strong><span>ID: 2026306638</span></div>
+      </button>
+      <button class="member-btn" data-view="ditchon" type="button">
+        <img src="https://i.postimg.cc/7Y0RGBhc/received-1036928388816444.jpg" alt="William E. Ditchon III">
+        <div><strong>William E. Ditchon III</strong><span>ID: 2026306713</span></div>
+      </button>
+      <button class="member-btn" data-view="colot" type="button">
+        <img src="https://i.postimg.cc/ryYnYBRc/received-2472811906793098.jpg" alt="Romel R. Colot">
+        <div><strong>Romel R. Colot</strong><span>ID: 2026307962</span></div>
+      </button>
+    </div>
+  </div>
+</section>
+
+<section id="view-it111" class="view">
+  <div class="it111-root">
+    <header>
+      <h1>Improper Waste Disposal in School</h1>
+      <p>Its Possible Effects on Mangrove Ecosystems and the Ocean</p>
+      <p>SDG 14: Life Below Water | Target 14.2</p>
+      <div class="group-info">
+        <h3>GROUP 3</h3>
+        <p>Lory Lyn Bari</p>
+        <p>Jessa Mae Agad</p>
+        <p>Romel Colot</p>
+        <p>William Ditchon</p>
+      </div>
+    </header>
+    <div class="subnav">
+      <a href="#activity1">Activity 1</a>
+      <a href="#activity2">Activity 2</a>
+      <a href="#activity3">Activity 3</a>
+      <a href="#activity4">Activity 4</a>
+      <a href="#activity5">Activity 5</a>
+      <a href="#activity6">Activity 6</a>
+      <a href="#activity7">Activity 7</a>
+    </div>
+    <div class="container">
+      <section class="activity" id="activity1">
+        <h2>Activity 1: Identifying the Problem</h2>
+        <div class="content-box"><h3>What is the problem?</h3><p>As students, we noticed that some people throw their garbage in places where it should not be. We believe that improper waste disposal is a problem that we should not ignore because it can affect not only our school but also the environment.</p></div>
+        <div class="content-box"><h3>How can it affect mangroves?</h3><p>When heavy rain happens, scattered garbage around the school may be carried by rainwater toward nearby mangrove areas. If the garbage reaches the mangroves, it can make the area dirty and may affect the plants and animals living there. Some of the waste may also reach the sea.</p></div>
+        <div class="content-box"><h3>Why are mangroves important?</h3><p>We learned that mangroves are important because they are homes for different kinds of fish, crabs, and other animals. They also help protect coastal areas. That is why we should do our part to keep them clean.</p></div>
+        <div class="content-box"><h3>Connection to SDG 14</h3><p>Our topic is connected to SDG 14: Life Below Water. This goal reminds us to protect the ocean and the living things found in it. By practicing proper waste disposal, we can help protect mangroves and marine life.</p></div>
+      </section>
+      <section class="activity" id="activity2">
+        <h2>Activity 2: Observation and Understanding</h2>
+        <div class="content-box">
+          <h3>What We Observed</h3>
+          <table>
+            <tr><th>Our Observation</th><th>What May Happen</th></tr>
+            <tr><td>Some garbage is left in improper places around the school.</td><td>The school surroundings may become dirty.</td></tr>
+            <tr><td>Rainwater flows during heavy rainfall.</td><td>It may carry scattered garbage away from the school.</td></tr>
+            <tr><td>Garbage may reach nearby mangrove areas.</td><td>It may pollute the area and affect the animals living there.</td></tr>
+            <tr><td>Some garbage may continue toward the sea.</td><td>It may add to ocean pollution.</td></tr>
+          </table>
+        </div>
+        <div class="content-box"><h3>What We Understand</h3><p>From our observation, we understand that throwing garbage anywhere can cause bigger problems. Even a small piece of plastic can become part of a bigger pollution problem when it is carried away by rainwater.</p></div>
+      </section>
+      <section class="activity" id="activity3">
+        <h2>Activity 3: Identifying the Stakeholders</h2>
+        <div class="content-box">
+          <h3>Who May Be Affected?</h3>
+          <ul>
+            <li><b>Students:</b> We are responsible for keeping our school clean.</li>
+            <li><b>Teachers:</b> They can teach and remind us about proper waste disposal.</li>
+            <li><b>School personnel:</b> They help maintain cleanliness in our school.</li>
+            <li><b>Nearby residents:</b> They may also experience the effects of pollution.</li>
+            <li><b>Fishermen:</b> They depend on healthy waters and marine resources.</li>
+            <li><b>Mangroves:</b> These areas may be affected when garbage reaches them.</li>
+            <li><b>Marine animals:</b> They may be affected by plastic and other waste in their habitat.</li>
+          </ul>
+        </div>
+        <div class="content-box"><h3>Why Should We Care?</h3><p>We should care because the environment is not only the responsibility of one person. As students, we can also help by throwing our garbage properly and encouraging our classmates to do the same.</p></div>
+      </section>
+      <section class="activity" id="activity4">
+        <h2>Activity 4: Ethical Issues and Responsibilities</h2>
+        <div class="content-box">
+          <h3>Problems We Need to Address</h3>
+          <table>
+            <tr><th>Issue</th><th>Our Understanding</th></tr>
+            <tr><td>Improper waste disposal</td><td>Some people do not throw their garbage in the proper bins.</td></tr>
+            <tr><td>Environmental pollution</td><td>Rainwater may carry scattered garbage toward mangrove areas.</td></tr>
+            <tr><td>Harm to nature</td><td>Garbage may affect the plants and animals living in mangroves and the sea.</td></tr>
+          </table>
+        </div>
+        <div class="content-box">
+          <h3>What Can We Do?</h3>
+          <ul>
+            <li>We can throw our garbage in the proper bins.</li>
+            <li>We can separate biodegradable and non-biodegradable waste.</li>
+            <li>We can avoid littering inside and outside the school.</li>
+            <li>We can join school clean-up activities.</li>
+            <li>We can remind our classmates to take care of the environment.</li>
+          </ul>
+        </div>
+      </section>
+      <section class="activity" id="activity5">
+        <h2>Activity 5: Empathy Map</h2>
+        <p>This empathy map shows what people may say, think, do, feel, and need when it comes to improper waste disposal and protecting mangroves.</p>
+        <div class="empathy-grid">
+          <div class="empathy-box"><h3>SAYS</h3><p>"We should not throw garbage anywhere." "We need to keep our school clean."</p></div>
+          <div class="empathy-box"><h3>THINKS</h3><p>"What will happen if this garbage reaches the mangroves?" "How can we help prevent pollution?"</p></div>
+          <div class="empathy-box"><h3>DOES</h3><p>Some students throw their garbage properly, while others sometimes leave it in the wrong places.</p></div>
+          <div class="empathy-box"><h3>FEELS</h3><p>We feel concerned when we see garbage scattered around because it may affect our surroundings and the natural environment.</p></div>
+          <div class="empathy-box"><h3>NEEDS</h3><p>We need more awareness, proper waste bins, and cooperation from students and the school community.</p></div>
+          <div class="empathy-box"><h3>PAINS</h3><p>Seeing scattered garbage, dirty surroundings, and the possible effects of waste on mangroves and marine animals.</p></div>
+        </div>
+      </section>
+      <section class="activity" id="activity6">
+        <h2>Activity 6: Problem Statement</h2>
+        <div class="content-box"><h3>Our Main Problem</h3><p>As students, we are concerned about improper waste disposal in our school. When garbage is left in improper places, heavy rain may carry it toward nearby mangrove areas and possibly into the sea. This can contribute to pollution and may affect the plants and animals living in these environments.</p></div>
+        <div class="content-box"><h3>Why Do We Want to Solve This Problem?</h3><p>We want to help solve this problem because we know that keeping the environment clean is everyone's responsibility. We do not want our improper actions today to become a bigger problem for nature in the future.</p></div>
+      </section>
+      <section class="activity" id="activity7">
+        <h2>Activity 7: Proposed Solution</h2>
+        <div class="content-box"><h3>Our Proposed Solution: Environmental Awareness Website</h3><p>As a group, we decided to create an environmental awareness website. Through this website, we want to share information about proper waste disposal and explain why protecting mangroves is important.</p></div>
+        <div class="content-box">
+          <h3>Our Objectives</h3>
+          <ul>
+            <li>To encourage our fellow students to throw garbage properly.</li>
+            <li>To promote waste segregation in our school.</li>
+            <li>To explain how rainwater may carry garbage toward mangroves.</li>
+            <li>To help students understand the importance of mangrove ecosystems.</li>
+            <li>To encourage everyone to take part in keeping the environment clean.</li>
+          </ul>
+        </div>
+        <div class="content-box"><h3>What Do We Expect?</h3><p>We hope that through our website, more students will understand the effects of improper waste disposal. We also hope that they will become more responsible in handling their garbage. Even simple actions can help reduce pollution and protect mangroves and the sea.</p></div>
+        <div class="content-box"><h3>Our Message</h3><p>We may be students, but we can still make a difference. It starts with our everyday actions. If we learn to dispose of our garbage properly, we can help keep our school clean and protect the environment.</p></div>
+      </section>
+    </div>
+    <footer>
+      <h3>Protect Our School, Protect Our Mangroves, Protect Our Sea!</h3>
+      <p>Small Actions Can Make a Big Difference.</p>
+      <p>Prepared by: Group 3</p>
+    </footer>
+  </div>
+</section>
+
+
+<section id="view-bari" class="view theme-bari">
+  <div class="profile-wrap">
+    <div class="profile-card">
+      <div class="profile-hero">
+        <img class="profile-avatar" src="https://i.postimg.cc/JhqK3vCS/received-1661240905291739.jpg" alt="Lorylyn P. Bari profile picture">
+        <div>
+          <span class="badge">Student Profile</span>
+          <h1>Lorylyn P. Bari</h1>
+          <p class="sub">BSIT · USTP Oroquieta Campus</p>
+          <div class="profile-info-grid">
+            <div class="info-item"><span>School ID</span><strong>2026306030</strong></div>
+            <div class="info-item"><span>Age</span><strong>18</strong></div>
+            <div class="info-item"><span>Birthday</span><strong>July 04, 2008</strong></div>
+            <div class="info-item"><span>Address</span><strong>P-3 Lower Lamac, Oroquieta City</strong></div>
+          </div>
+        </div>
+      </div>
+      <div class="problem-box">
+        <span class="badge">Assigned Problem</span>
+        <p>A school records the grades of 10 scholarship applicants. Create a program that analyzes the grades and counts how many applicants obtained 90 or above.</p>
+      </div>
+    </div>
+    <div class="profile-card">
+      <div class="profile-code-head"><h2>C Source Code</h2><button class="copy-btn" data-copy="code-bari" type="button">Copy Code</button></div>
+      <pre><code id="code-bari">#include &lt;stdio.h&gt;
+
+int main(void) {
+    float grades[10];
+    int count = 0;
+
+    for (int i = 0; i &lt; 10; i++) {
+        printf("Enter grade for applicant %d: ", i + 1);
+        scanf("%f", &amp;grades[i]);
+    }
+
+    for (int i = 0; i &lt; 10; i++) {
+        if (grades[i] &gt;= 90.0f) {
+            count++;
+        }
+    }
+
+    printf("Number of applicants with grades 90 or above: %d\n", count);
+
+    return 0;
+}</code></pre>
+    </div>
+    <div class="profile-card">
+      <h2>Program Output</h2>
+      <p class="sub">Applicant grades filter (90 and above)</p>
+      <img class="profile-output" src="https://i.postimg.cc/RZcGV1w7/Screenshot-2026-12-20-183001.png" alt="Lorylyn P. Bari program output">
+    </div>
+  </div>
+</section>
+
+
+<section id="view-agad" class="view theme-agad">
+  <div class="profile-wrap">
+    <div class="profile-card">
+      <div class="profile-hero">
+        <img class="profile-avatar" src="https://i.postimg.cc/1tX0GzHG/received-1957790412266174.jpg" alt="Jessa Mae B. Agad profile picture">
+        <div>
+          <span class="badge">Student Profile</span>
+          <h1>Jessa Mae B. Agad</h1>
+         
+          <div class="profile-info-grid">
+            <div class="info-item"><span>Student ID</span><strong>2026306638</strong></div>
+            <div class="info-item"><span>Age</span><strong>18 years old</strong></div>
+            <div class="info-item"><span>Birthday</span><strong>October 4, 2008</strong></div>
+            <div class="info-item"><span>Occupation</span><strong>Student</strong></div>
+            <div class="info-item"><span>Interests</span><strong>Music, Reading, Gaming</strong></div>
+            <div class="info-item"><span>Address</span><strong>P-1, Tipan, Oroquieta City, Misamis Occidental, Philippines</strong></div>
+          </div>
+        </div>
+      </div>
+      <div class="problem-box">
+        <span class="badge">Assigned Problem</span>
+        <p>A hospital records the temperatures of 10 patients. Create a program that analyzes the temperatures and counts how many patients have a temperature of 37.5°C or above.</p>
+      </div>
+    </div>
+    <div class="profile-card">
+      <div class="profile-code-head"><h2>C Source Code</h2><button class="copy-btn" data-copy="code-agad" type="button">Copy Code</button></div>
+      <pre><code id="code-agad">#include &lt;stdio.h&gt;
+
+int main() {
+    float temps[10];
+    float total = 0.0f, highest, lowest, average;
+    float threshold = 37.5f;
+    int fever_count = 0, i;
+
+    for (i = 0; i &lt; 10; i++) {
+        printf("Enter temperature (C) of patient %d: ", i + 1);
+        scanf("%f", &amp;temps[i]);
+    }
+
+    highest = temps[0];
+    lowest = temps[0];
+
+    for (i = 0; i &lt; 10; i++) {
+        total += temps[i];
+
+        if (temps[i] &gt; highest) {
+            highest = temps[i];
+        }
+        if (temps[i] &lt; lowest) {
+            lowest = temps[i];
+        }
+        if (temps[i] &gt;= threshold) {
+            fever_count++;
+        }
+    }
+
+    average = total / 10.0f;
+
+    printf("\n--- Patient Temperature Analysis ---\n");
+    for (i = 0; i &lt; 10; i++) {
+        printf("Patient %d: %.1f C\n", i + 1, temps[i]);
+    }
+
+    printf("\nAverage temperature: %.2f C\n", average);
+    printf("Highest temperature: %.1f C\n", highest);
+    printf("Lowest temperature: %.1f C\n", lowest);
+    printf("Patients with temperature &gt;= %.1f C: %d\n", threshold, fever_count);
+
+    return 0;
+}</code></pre>
+    </div>
+    <div class="profile-card">
+      <h2>Program Output</h2>
+      <p class="sub">Patient temperature analysis (fever threshold: 37.5°C)</p>
+      <img class="profile-output" src="https://i.postimg.cc/hjPf7n6t/Screenshot-2026-12-20-185456.png" alt="Jessa Mae B. Agad program output">
+    </div>
+  </div>
+</section>
+
+
+<section id="view-ditchon" class="view theme-ditchon">
+  <div class="profile-wrap">
+    <div class="profile-card">
+      <div class="profile-hero">
+        <img class="profile-avatar" src="https://i.postimg.cc/7Y0RGBhc/received-1036928388816444.jpg" alt="William E. Ditchon III profile picture">
+        <div>
+          <span class="badge">Unit Profile</span>
+          <h1>William E. Ditchon III</h1>
+         
+          <div class="profile-info-grid">
+            <div class="info-item"><span>School ID</span><strong>2026306713</strong></div>
+            <div class="info-item"><span>Age</span><strong>18</strong></div>
+            <div class="info-item"><span>Birthday</span><strong>June 30, 2008</strong></div>
+            <div class="info-item"><span>Address</span><strong>P-3 Villaflor, Oroquieta City</strong></div>
+          </div>
+        </div>
+      </div>
+      <div class="problem-box">
+        <span class="badge">Assigned Directive</span>
+        <p>A telecommunications company records the data usage of 10 customers. Create a program that analyzes the usage and counts how many customers consumed 10 GB or above.</p>
+      </div>
+    </div>
+    <div class="profile-card">
+      <div class="profile-code-head"><h2>C Source Code</h2><button class="copy-btn" data-copy="code-ditchon" type="button">Copy Code</button></div>
+      <pre><code id="code-ditchon">#include &lt;stdio.h&gt;
+
+int main() {
+    float usage[10];
+    float total = 0.0f, highest, lowest, average;
+    float threshold = 10.0f;
+    int heavy_users = 0, i;
+
+    for (i = 0; i &lt; 10; i++) {
+        printf("Enter data usage (GB) of customer %d: ", i + 1);
+        scanf("%f", &amp;usage[i]);
+    }
+
+    highest = usage[0];
+    lowest = usage[0];
+
+    for (i = 0; i &lt; 10; i++) {
+        total += usage[i];
+
+        if (usage[i] &gt; highest) {
+            highest = usage[i];
+        }
+        if (usage[i] &lt; lowest) {
+            lowest = usage[i];
+        }
+        if (usage[i] &gt;= threshold) {
+            heavy_users++;
+        }
+    }
+
+    average = total / 10.0f;
+
+    printf("\n--- Data Usage Analysis ---\n");
+    for (i = 0; i &lt; 10; i++) {
+        printf("Customer %d: %.2f GB\n", i + 1, usage[i]);
+    }
+
+    printf("\nTotal data usage: %.2f GB\n", total);
+    printf("Average data usage: %.2f GB\n", average);
+    printf("Highest data usage: %.2f GB\n", highest);
+    printf("Lowest data usage: %.2f GB\n", lowest);
+    printf("Customers with usage &gt;= %.1f GB: %d\n", threshold, heavy_users);
+
+    return 0;
+}</code></pre>
+    </div>
+    <div class="profile-card">
+      <h2>Program Output</h2>
+      <p class="sub">Customer data usage telemetry (threshold: 10.0 GB)</p>
+      <img class="profile-output" src="https://i.postimg.cc/tg7FLhRY/Screenshot-2026-12-20-191655.png" alt="William E. Ditchon III program output">
+    </div>
+  </div>
+</section>
+
+
+<section id="view-colot" class="view theme-colot">
+  <div class="profile-wrap">
+    <div class="profile-card">
+      <div class="profile-hero">
+        <img class="profile-avatar" src="https://i.postimg.cc/ryYnYBRc/received-2472811906793098.jpg" alt="Romel R. Colot profile picture">
+        <div>
+          <span class="badge">Profile</span>
+          <h1>Romel R. Colot</h1>
+          
+          <div class="profile-info-grid">
+            <div class="info-item"><span>Student ID</span><strong>2026307962</strong></div>
+            <div class="info-item"><span>Age</span><strong>22 years old</strong></div>
+            <div class="info-item"><span>Birthday</span><strong>March 20, 2004</strong></div>
+            <div class="info-item"><span>Occupation</span><strong>Student</strong></div>
+            <div class="info-item"><span>Interests</span><strong>Football, Online game</strong></div>
+            <div class="info-item"><span>Address</span><strong>Purok 3, Bato, Plaridel, Misamis Occidental, Philippines</strong></div>
+          </div>
+        </div>
+      </div>
+      <div class="problem-box">
+        <span class="badge">Assigned Mission</span>
+        <p>A company records the number of deliveries completed by 10 riders. Create a program that analyzes the deliveries and counts how many riders completed 20 or more deliveries.</p>
+      </div>
+    </div>
+    <div class="profile-card">
+      <div class="profile-code-head"><h2>C Source Code</h2><button class="copy-btn" data-copy="code-colot" type="button">Copy Code</button></div>
+      <pre><code id="code-colot">#include &lt;stdio.h&gt;
+
+int main() {
+    int deliveries[10];
+    int total = 0, highest, lowest;
+    int threshold = 20;
+    int target_riders = 0, i;
+    float average;
+
+    for (i = 0; i &lt; 10; i++) {
+        printf("Enter deliveries completed by rider %d: ", i + 1);
+        scanf("%d", &amp;deliveries[i]);
+    }
+
+    highest = deliveries[0];
+    lowest = deliveries[0];
+
+    for (i = 0; i &lt; 10; i++) {
+        total += deliveries[i];
+
+        if (deliveries[i] &gt; highest) {
+            highest = deliveries[i];
+        }
+        if (deliveries[i] &lt; lowest) {
+            lowest = deliveries[i];
+        }
+        if (deliveries[i] &gt;= threshold) {
+            target_riders++;
+        }
+    }
+
+    average = (float) total / 10.0f;
+
+    printf("\n--- Delivery Analysis ---\n");
+    for (i = 0; i &lt; 10; i++) {
+        printf("Rider %d: %d\n", i + 1, deliveries[i]);
+    }
+
+    printf("\nTotal deliveries: %d\n", total);
+    printf("Average deliveries: %.2f\n", average);
+    printf("Highest deliveries: %d\n", highest);
+    printf("Lowest deliveries: %d\n", lowest);
+    printf("Riders with %d or more deliveries: %d\n", threshold, target_riders);
+
+    return 0;
+}</code></pre>
+    </div>
+    <div class="profile-card">
+      <h2>Program Output</h2>
+      <p class="sub">Rider delivery analysis (target: 20 or more deliveries)</p>
+      <img class="profile-output" src="https://i.postimg.cc/9fSgSXh8/Screenshot-2026-12-20-193447.png" alt="Romel R. Colot program output">
+    </div>
+  </div>
+</section>
+
+<script>
+const views = document.querySelectorAll(".view");
+const navBtns = document.querySelectorAll(".nav-btn");
+
+function showView(name) {
+  views.forEach(v => v.classList.toggle("active", v.id === "view-" + name));
+  const activeNav = ["bari", "agad", "ditchon", "colot"].includes(name) ? "it112" : name;
+  navBtns.forEach(b => b.classList.toggle("active", b.dataset.view === activeNav));
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+document.querySelectorAll("[data-view]").forEach(btn => {
+  btn.addEventListener("click", () => showView(btn.dataset.view));
+});
+
+document.querySelectorAll(".copy-btn").forEach(btn => {
+  btn.addEventListener("click", async () => {
+    const codeEl = document.getElementById(btn.dataset.copy);
+    try {
+      await navigator.clipboard.writeText(codeEl.innerText);
+      const prev = btn.textContent;
+      btn.textContent = "Copied!";
+      setTimeout(() => { btn.textContent = prev; }, 1800);
+    } catch {
+      btn.textContent = "Copy failed";
+    }
+  });
+});
+</script>
 </body>
 </html>
