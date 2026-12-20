@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lorylyn P. Bari | IT112 Profile</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap">
+<style>
+:root {
+  --bg: #050814;
+  --panel: rgba(15, 23, 42, 0.74);
+  --ink: #e2e8f0;
+  --muted: #94a3b8;
+  --cyan: #38bdf8;
+  --violet: #818cf8;
+  --amber: #fbbf24;
+  --line: rgba(148, 163, 184, 0.2);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font: 16px/1.65 "Inter", system-ui, sans-serif;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.2) 0%, transparent 42%),
+    radial-gradient(circle at 85% 20%, rgba(129, 140, 248, 0.22) 0%, transparent 45%),
+    radial-gradient(circle at 70% 85%, rgba(251, 191, 36, 0.1) 0%, transparent 40%);
+  background-attachment: fixed;
+}
+
+.wrap {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 36px 20px 72px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.back {
+  color: var(--cyan);
+  text-decoration: none;
+  font-weight: 600;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  background: rgba(56, 189, 248, 0.1);
+  padding: 8px 14px;
+  border-radius: 10px;
+  transition: 0.2s ease;
+}
+
+.back:hover {
+  background: rgba(56, 189, 248, 0.22);
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  background: var(--panel);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 32px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  margin-bottom: 24px;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--cyan), var(--violet), var(--amber));
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.avatar {
+  width: 160px;
+  height: 160px;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 18px;
+  border: 2px solid rgba(56, 189, 248, 0.55);
+  box-shadow: 0 0 28px rgba(56, 189, 248, 0.25);
+}
+
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+h1, h2 {
+  font-family: "Space Grotesk", sans-serif;
+  color: #fff;
+  margin: 10px 0 6px;
+}
+
+h1 {
+  font-size: clamp(1.8rem, 3.6vw, 2.5rem);
+  background: linear-gradient(120deg, #fff, #bae6fd, #c7d2fe);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+h2 { font-size: 1.35rem; margin-top: 0; }
+
+.sub { color: var(--muted); margin: 0 0 18px; }
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+}
+
+.info-item {
+  background: rgba(30, 41, 59, 0.55);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.info-item span {
+  display: block;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.info-item strong {
+  color: #f8fafc;
+  font-size: 1rem;
+}
+
+.output-img {
+  display: block;
+  width: 100%;
+  max-height: 520px;
+  object-fit: contain;
+  background: #020617;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+}
+
+.code-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.copy-btn {
+  cursor: pointer;
+  border: 1px solid rgba(129, 140, 248, 0.45);
+  background: rgba(129, 140, 248, 0.16);
+  color: #e0e7ff;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: 8px;
+}
+
+.copy-btn:hover {
+  background: rgba(129, 140, 248, 0.3);
+}
+
+pre {
+  margin: 0;
+  padding: 20px;
+  overflow-x: auto;
+  border-radius: 14px;
+  background: #020617;
+  border: 1px solid var(--line);
+  color: #e2e8f0;
+  font: 14px/1.6 "JetBrains Mono", Consolas, monospace;
+}
+
+@media (max-width: 680px) {
+  .hero { grid-template-columns: 1fr; text-align: center; }
+  .avatar { margin: 0 auto; }
+  .card { padding: 22px 18px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="back" href="index.html">← Back to Portal</a>
+    <span class="sub" style="margin:0;">IT112 · Computer Programming 1</span>
+  </div>
+
+  <section class="card">
+    <div class="hero">
+      <img class="avatar" src="https://i.postimg.cc/JhqK3vCS/received-1661240905291739.jpg" alt="Lorylyn P. Bari profile picture">
+      <div>
+        <span class="badge">Student Profile</span>
+        <h1>Lorylyn P. Bari</h1>
+        <p class="sub">BSIT · USTP Oroquieta Campus</p>
+        <div class="info-grid">
+          <div class="info-item"><span>School ID</span><strong>2026306030</strong></div>
+          <div class="info-item"><span>Age</span><strong>18</strong></div>
+          <div class="info-item"><span>Birthday</span><strong>July 04, 2008</strong></div>
+          <div class="info-item"><span>Address</span><strong>P-3 Lower Lamac, Oroquieta City</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="code-head">
+      <h2 style="margin:0;">C Source Code</h2>
+      <button class="copy-btn" id="copyBtn" type="button">Copy Code</button>
+    </div>
+    <pre><code id="cCode">#include &lt;stdio.h&gt;
+
+int main(void) {
+    float grades[10];
+    int count = 0;
+
+    for (int i = 0; i &lt; 10; i++) {
+        printf("Enter grade for applicant %d: ", i + 1);
+        scanf("%f", &amp;grades[i]);
+    }
+
+    for (int i = 0; i &lt; 10; i++) {
+        if (grades[i] &gt;= 90.0f) {
+            count++;
+        }
+    }
+
+    printf("Number of applicants with grades 90 or above: %d\n", count);
+
+    return 0;
+}</code></pre>
+  </section>
+
+  <section class="card">
+    <h2>Program Output</h2>
+    <p class="sub">Applicant grades filter (90 and above)</p>
+    <img class="output-img" src="https://i.postimg.cc/RZcGV1w7/Screenshot-2026-12-20-183001.png" alt="C program output screenshot">
+  </section>
+</div>
+
+<script>
+const copyBtn = document.getElementById("copyBtn");
+const cCode = document.getElementById("cCode");
+copyBtn.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(cCode.innerText);
+    copyBtn.textContent = "Copied!";
+    setTimeout(() => { copyBtn.textContent = "Copy Code"; }, 1800);
+  } catch {
+    copyBtn.textContent = "Copy failed";
+  }
+});
+</script>
+</body>
+</html>
