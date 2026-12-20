@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jessa Mae B. Agad | IT112 Profile</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Quicksand:wght@500;600;700&display=swap">
+<style>
+:root {
+  --bg: #fff5f9;
+  --panel: rgba(255, 255, 255, 0.82);
+  --ink: #4a2545;
+  --muted: #8a5a7e;
+  --rose: #ff6fa5;
+  --blush: #ff9ec4;
+  --lilac: #c792ea;
+  --peach: #ffc4a3;
+  --line: rgba(255, 111, 165, 0.24);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font: 16px/1.65 "Quicksand", system-ui, sans-serif;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 12% 14%, rgba(255, 158, 196, 0.38) 0%, transparent 42%),
+    radial-gradient(circle at 88% 18%, rgba(199, 146, 234, 0.32) 0%, transparent 45%),
+    radial-gradient(circle at 75% 88%, rgba(255, 196, 163, 0.36) 0%, transparent 44%);
+  background-attachment: fixed;
+}
+
+.wrap {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 36px 20px 72px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.back {
+  color: #b8326a;
+  text-decoration: none;
+  font-weight: 700;
+  border: 1.5px solid rgba(255, 111, 165, 0.45);
+  background: rgba(255, 255, 255, 0.85);
+  padding: 8px 16px;
+  border-radius: 999px;
+  box-shadow: 0 6px 18px rgba(255, 111, 165, 0.14);
+  transition: 0.2s ease;
+}
+
+.back:hover {
+  background: #ffe3ee;
+  transform: translateY(-1px);
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  background: var(--panel);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1.5px solid var(--line);
+  border-radius: 28px;
+  padding: 32px;
+  box-shadow: 0 20px 45px rgba(214, 93, 146, 0.14);
+  margin-bottom: 24px;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 5px;
+  background: linear-gradient(90deg, var(--rose), var(--lilac), var(--peach), var(--blush));
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 168px 1fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.avatar {
+  width: 168px;
+  height: 168px;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 50%;
+  border: 4px solid #fff;
+  outline: 3px solid var(--blush);
+  box-shadow: 0 14px 30px rgba(255, 111, 165, 0.28);
+}
+
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #b8326a;
+  background: rgba(255, 158, 196, 0.26);
+  border: 1px solid rgba(255, 111, 165, 0.35);
+  padding: 5px 14px;
+  border-radius: 999px;
+}
+
+h1, h2 {
+  font-family: "Fredoka", sans-serif;
+  color: #5d244c;
+  margin: 10px 0 6px;
+}
+
+h1 {
+  font-size: clamp(1.85rem, 3.6vw, 2.55rem);
+  background: linear-gradient(120deg, #d63384, #9b5de5, #ff758f);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+h2 { font-size: 1.38rem; margin-top: 0; }
+
+.sub { color: var(--muted); margin: 0 0 18px; font-weight: 600; }
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+}
+
+.info-item {
+  background: rgba(255, 240, 247, 0.9);
+  border: 1px solid rgba(255, 111, 165, 0.25);
+  border-radius: 18px;
+  padding: 12px 15px;
+}
+
+.info-item span {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.info-item strong {
+  color: #4a2545;
+  font-size: 0.98rem;
+}
+
+.problem-box {
+  margin-top: 22px;
+  background: rgba(255, 240, 247, 0.92);
+  border: 1.5px solid rgba(255, 111, 165, 0.3);
+  border-radius: 22px;
+  padding: 18px 22px;
+}
+
+.problem-box p {
+  margin: 8px 0 0;
+  color: #4a2545;
+  font-weight: 600;
+}
+
+.output-img {
+  display: block;
+  width: 100%;
+  max-height: 520px;
+  object-fit: contain;
+  background: #fff9fc;
+  border-radius: 18px;
+  border: 1.5px solid var(--line);
+}
+
+.code-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.copy-btn {
+  cursor: pointer;
+  border: 1.5px solid rgba(199, 146, 234, 0.6);
+  background: linear-gradient(135deg, #ff85b3, #c792ea);
+  color: #fff;
+  font-family: "Quicksand", sans-serif;
+  font-weight: 700;
+  padding: 8px 16px;
+  border-radius: 999px;
+  box-shadow: 0 6px 16px rgba(199, 146, 234, 0.3);
+}
+
+.copy-btn:hover {
+  filter: brightness(1.04);
+}
+
+pre {
+  margin: 0;
+  padding: 20px;
+  overflow-x: auto;
+  border-radius: 18px;
+  background: #2b1629;
+  border: 1.5px solid rgba(255, 158, 196, 0.35);
+  color: #ffe8f2;
+  font: 14px/1.6 "JetBrains Mono", Consolas, monospace;
+}
+
+@media (max-width: 680px) {
+  .hero { grid-template-columns: 1fr; text-align: center; }
+  .avatar { margin: 0 auto; }
+  .problem-box { text-align: left; }
+  .card { padding: 22px 18px; border-radius: 22px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="back" href="index.html">← Back to Portal</a>
+    <span class="sub" style="margin:0;">IT112 · Computer Programming 1</span>
+  </div>
+
+  <section class="card">
+    <div class="hero">
+      <img class="avatar" src="https://i.postimg.cc/1tX0GzHG/received-1957790412266174.jpg" alt="Jessa Mae B. Agad profile picture">
+      <div>
+        <span class="badge">Student Profile</span>
+        <h1>Jessa Mae B. Agad</h1>
+       
+        <div class="info-grid">
+          <div class="info-item"><span>Student ID</span><strong>2026306638</strong></div>
+          <div class="info-item"><span>Age</span><strong>18 years old</strong></div>
+          <div class="info-item"><span>Birthday</span><strong>October 4, 2008</strong></div>
+          <div class="info-item"><span>Occupation</span><strong>Student</strong></div>
+          <div class="info-item"><span>Interests</span><strong>Music, Reading, Gaming</strong></div>
+          <div class="info-item"><span>Address</span><strong>P-1, Tipan, Oroquieta City, Misamis Occidental, Philippines</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="problem-box">
+      <span class="badge">Assigned Problem</span>
+      <p>A hospital records the temperatures of 10 patients. Create a program that analyzes the temperatures and counts how many patients have a temperature of 37.5°C or above.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="code-head">
+      <h2 style="margin:0;">C Source Code</h2>
+      <button class="copy-btn" id="copyBtn" type="button">Copy Code</button>
+    </div>
+    <pre><code id="cCode">#include &lt;stdio.h&gt;
+
+int main() {
+    float temps[10];
+    float total = 0.0f, highest, lowest, average;
+    float threshold = 37.5f;
+    int fever_count = 0, i;
+
+    for (i = 0; i &lt; 10; i++) {
+        printf("Enter temperature (C) of patient %d: ", i + 1);
+        scanf("%f", &amp;temps[i]);
+    }
+
+    highest = temps[0];
+    lowest = temps[0];
+
+    for (i = 0; i &lt; 10; i++) {
+        total += temps[i];
+
+        if (temps[i] &gt; highest) {
+            highest = temps[i];
+        }
+        if (temps[i] &lt; lowest) {
+            lowest = temps[i];
+        }
+        if (temps[i] &gt;= threshold) {
+            fever_count++;
+        }
+    }
+
+    average = total / 10.0f;
+
+    printf("\n--- Patient Temperature Analysis ---\n");
+    for (i = 0; i &lt; 10; i++) {
+        printf("Patient %d: %.1f C\n", i + 1, temps[i]);
+    }
+
+    printf("\nAverage temperature: %.2f C\n", average);
+    printf("Highest temperature: %.1f C\n", highest);
+    printf("Lowest temperature: %.1f C\n", lowest);
+    printf("Patients with temperature &gt;= %.1f C: %d\n", threshold, fever_count);
+
+    return 0;
+}</code></pre>
+  </section>
+
+  <section class="card">
+    <h2>Program Output</h2>
+    <p class="sub">Patient temperature analysis (fever threshold: 37.5°C)</p>
+    <img class="output-img" src="https://i.postimg.cc/hjPf7n6t/Screenshot-2026-12-20-185456.png" alt="C program output screenshot">
+  </section>
+</div>
+
+<script>
+const copyBtn = document.getElementById("copyBtn");
+const cCode = document.getElementById("cCode");
+copyBtn.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(cCode.innerText);
+    copyBtn.textContent = "Copied!";
+    setTimeout(() => { copyBtn.textContent = "Copy Code"; }, 1800);
+  } catch {
+    copyBtn.textContent = "Copy failed";
+  }
+});
+</script>
+</body>
+</html>
