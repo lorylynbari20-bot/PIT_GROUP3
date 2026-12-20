@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Romel R. Colot | IT112 Profile</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@400;500&family=Rajdhani:wght@500;600;700&display=swap">
+<style>
+:root {
+  --bg: #070b12;
+  --panel: rgba(13, 20, 33, 0.9);
+  --ink: #eef3f9;
+  --muted: #93a4b8;
+  --arc: #38bdf8;
+  --gold: #f5b82e;
+  --crimson: #dc2626;
+  --line: rgba(148, 163, 184, 0.24);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font: 17px/1.6 "Rajdhani", system-ui, sans-serif;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 14% 12%, rgba(56, 189, 248, 0.2) 0%, transparent 42%),
+    radial-gradient(circle at 86% 16%, rgba(220, 38, 38, 0.18) 0%, transparent 44%),
+    radial-gradient(circle at 50% 92%, rgba(245, 184, 46, 0.14) 0%, transparent 46%),
+    linear-gradient(180deg, rgba(7, 11, 18, 0.4), rgba(7, 11, 18, 0.92));
+  background-attachment: fixed;
+}
+
+.wrap {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 36px 20px 76px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.back {
+  color: var(--gold);
+  text-decoration: none;
+  font-family: "Cinzel", serif;
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1px solid rgba(245, 184, 46, 0.55);
+  background: linear-gradient(135deg, rgba(220, 38, 38, 0.22), rgba(56, 189, 248, 0.1));
+  padding: 9px 16px;
+  border-radius: 6px;
+  transition: 0.2s ease;
+}
+
+.back:hover {
+  background: rgba(245, 184, 46, 0.22);
+  box-shadow: 0 0 18px rgba(245, 184, 46, 0.25);
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  background: var(--panel);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 32px;
+  box-shadow:
+    inset 0 0 0 1px rgba(56, 189, 248, 0.1),
+    0 24px 60px rgba(0, 0, 0, 0.62);
+  margin-bottom: 26px;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--crimson), var(--gold), var(--arc), var(--gold), var(--crimson));
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 168px 1fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.avatar {
+  width: 168px;
+  height: 168px;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+  border-radius: 14px;
+  border: 2.5px solid var(--gold);
+  box-shadow:
+    0 0 0 3px rgba(56, 189, 248, 0.35),
+    0 0 30px rgba(56, 189, 248, 0.28);
+}
+
+.badge {
+  display: inline-block;
+  font-family: "Cinzel", serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: rgba(220, 38, 38, 0.2);
+  border: 1px solid rgba(245, 184, 46, 0.45);
+  padding: 4px 12px;
+  border-radius: 4px;
+}
+
+h1, h2 {
+  font-family: "Cinzel", serif;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #fff;
+  margin: 10px 0 6px;
+}
+
+h1 {
+  font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+  background: linear-gradient(100deg, #ffffff 0%, var(--gold) 52%, var(--arc) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 14px rgba(56, 189, 248, 0.22));
+}
+
+h2 {
+  font-size: 1.28rem;
+  margin-top: 0;
+  color: var(--gold);
+}
+
+.sub {
+  color: var(--muted);
+  margin: 0 0 18px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+}
+
+.info-item {
+  background: rgba(15, 25, 42, 0.85);
+  border: 1px solid rgba(56, 189, 248, 0.24);
+  border-left: 3px solid var(--gold);
+  border-radius: 8px;
+  padding: 12px 15px;
+}
+
+.info-item span {
+  display: block;
+  font-family: "Cinzel", serif;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--arc);
+}
+
+.info-item strong {
+  color: #f8fafc;
+  font-size: 1.04rem;
+  font-weight: 700;
+}
+
+.problem-box {
+  margin-top: 22px;
+  background: linear-gradient(125deg, rgba(220, 38, 38, 0.14), rgba(15, 25, 42, 0.92));
+  border: 1px solid rgba(245, 184, 46, 0.36);
+  border-left: 4px solid var(--arc);
+  border-radius: 10px;
+  padding: 18px 22px;
+}
+
+.problem-box p {
+  margin: 10px 0 0;
+  color: #f1f5f9;
+  font-size: 1.06rem;
+}
+
+.output-img {
+  display: block;
+  width: 100%;
+  max-height: 520px;
+  object-fit: contain;
+  background: #04070d;
+  border-radius: 10px;
+  border: 1px solid rgba(56, 189, 248, 0.32);
+}
+
+.code-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.copy-btn {
+  cursor: pointer;
+  font-family: "Cinzel", serif;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border: 1px solid var(--gold);
+  background: linear-gradient(135deg, rgba(220, 38, 38, 0.35), rgba(56, 189, 248, 0.2));
+  color: #fff;
+  font-weight: 700;
+  padding: 8px 16px;
+  border-radius: 6px;
+  transition: 0.2s ease;
+}
+
+.copy-btn:hover {
+  background: rgba(245, 184, 46, 0.28);
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.3);
+}
+
+pre {
+  margin: 0;
+  padding: 20px;
+  overflow-x: auto;
+  border-radius: 10px;
+  background: #04070d;
+  border: 1px solid rgba(245, 184, 46, 0.3);
+  color: #e2f1ff;
+  font: 14px/1.6 "JetBrains Mono", Consolas, monospace;
+}
+
+@media (max-width: 680px) {
+  .hero { grid-template-columns: 1fr; text-align: center; }
+  .avatar { margin: 0 auto; }
+  .problem-box { text-align: left; }
+  .card { padding: 24px 18px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="back" href="index.html">← Avengers Portal</a>
+    <span class="sub" style="margin:0;">IT112 · S.H.I.E.L.D. Dossier</span>
+  </div>
+
+  <section class="card">
+    <div class="hero">
+      <img class="avatar" src="https://i.postimg.cc/ryYnYBRc/received-2472811906793098.jpg" alt="Romel R. Colot profile picture">
+      <div>
+        <span class="badge"> Profile</span>
+        <h1>Romel R. Colot</h1>
+       
+        <div class="info-grid">
+          <div class="info-item"><span>Student ID</span><strong>2026307962</strong></div>
+          <div class="info-item"><span>Age</span><strong>22 years old</strong></div>
+          <div class="info-item"><span>Birthday</span><strong>March 20, 2004</strong></div>
+          <div class="info-item"><span>Occupation</span><strong>Student</strong></div>
+          <div class="info-item"><span>Interests</span><strong>Football, Online game</strong></div>
+          <div class="info-item"><span>Address</span><strong>Purok 3, Bato, Plaridel, Misamis Occidental, Philippines</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="problem-box">
+      <span class="badge">Assigned Mission</span>
+      <p>A company records the number of deliveries completed by 10 riders. Create a program that analyzes the deliveries and counts how many riders completed 20 or more deliveries.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="code-head">
+      <h2 style="margin:0;">C Source Code</h2>
+     
+    </div>
+    <pre><code id="cCode">#include &lt;stdio.h&gt;
+
+int main() {
+    int deliveries[10];
+    int total = 0, highest, lowest;
+    int threshold = 20;
+    int target_riders = 0, i;
+    float average;
+
+    for (i = 0; i &lt; 10; i++) {
+        printf("Enter deliveries completed by rider %d: ", i + 1);
+        scanf("%d", &amp;deliveries[i]);
+    }
+
+    highest = deliveries[0];
+    lowest = deliveries[0];
+
+    for (i = 0; i &lt; 10; i++) {
+        total += deliveries[i];
+
+        if (deliveries[i] &gt; highest) {
+            highest = deliveries[i];
+        }
+        if (deliveries[i] &lt; lowest) {
+            lowest = deliveries[i];
+        }
+        if (deliveries[i] &gt;= threshold) {
+            target_riders++;
+        }
+    }
+
+    average = (float) total / 10.0f;
+
+    printf("\n--- Delivery Analysis ---\n");
+    for (i = 0; i &lt; 10; i++) {
+        printf("Rider %d: %d\n", i + 1, deliveries[i]);
+    }
+
+    printf("\nTotal deliveries: %d\n", total);
+    printf("Average deliveries: %.2f\n", average);
+    printf("Highest deliveries: %d\n", highest);
+    printf("Lowest deliveries: %d\n", lowest);
+    printf("Riders with %d or more deliveries: %d\n", threshold, target_riders);
+
+    return 0;
+}</code></pre>
+  </section>
+
+  <section class="card">
+    <h2>Program Output</h2>
+    <p class="sub">Rider delivery analysis (target: 20 or more deliveries)</p>
+    <img class="output-img" src="https://i.postimg.cc/9fSgSXh8/Screenshot-2026-12-20-193447.png" alt="C program output screenshot">
+  </section>
+</div>
+
+<script>
+const copyBtn = document.getElementById("copyBtn");
+const cCode = document.getElementById("cCode");
+copyBtn.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(cCode.innerText);
+    copyBtn.textContent = "Copied!";
+    setTimeout(() => { copyBtn.textContent = "Copy Code"; }, 1800);
+  } catch {
+    copyBtn.textContent = "Copy failed";
+  }
+});
+</script>
+</body>
+</html>
